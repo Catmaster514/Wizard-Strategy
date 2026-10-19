@@ -1,0 +1,19 @@
+Whenever we update height or length values we need to update the entire tile set
+
+tile set is made up of tiles
+
+whenever we update the tile set(changing values other than initial creation) we can just delete or add new tiles to the array
+
+make the polygons just a grid
+
+y and x verteces = n + 1(where n is the height or width)
+
+we build the map in rows
+the map array stores rows of tile objects
+
+
+if all four vertices only have 2 y elevations
+make them one way
+if there are different ones 
+take the normal of each of the different variations of polygons
+the one with the greater normal is the one that makes the tile

@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Wizard Strategy"
+run/main_scene="uid://d05v6lhss5icd"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [display]
 
@@ -21,7 +21,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/3D_tile_sets/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/3D_tile_maps/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [physics]
 
