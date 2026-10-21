@@ -10,6 +10,6 @@ fov = 87.5
 near = 0.132
 far = 4099.0
 
-[node name="TileMap3D" type="Node3D" parent="." unique_id=1351672869]
+[node name="TileMap3D" type="Node3D" parent="." unique_id=824343073]
 script = ExtResource("3_6uqi0")
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"
