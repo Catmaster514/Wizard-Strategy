@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d05v6lhss5icd"]
+
+[ext_resource type="Script" uid="uid://chfoixi7j2tqs" path="res://addons/3D_tile_maps/tile3D.gd" id="1_37kl0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_di8lm"]
+
+[node name="Node" type="Node" unique_id=1439999564]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1462085546]
+transform = Transform3D(0.99981636, -9.3115154e-10, -0.019165501, 0.009905533, 0.85608095, 0.51674694, 0.01640722, -0.5168418, 0.8559237, -0.36864603, 1.6145773, 2.0334888)
+fov = 87.5
+near = 0.132
+far = 4099.0
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2081692326]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1113193731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0161734, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_di8lm")
+
+[node name="tile3D" type="Node3D" parent="." unique_id=1004744167]
+script = ExtResource("1_37kl0")
+metadata/_custom_type_script = "uid://chfoixi7j2tqs"

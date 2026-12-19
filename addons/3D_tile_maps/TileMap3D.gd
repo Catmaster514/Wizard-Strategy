@@ -10,6 +10,7 @@ extends Node3D
 ##
 ## smaller words
 
+var vertexes = []
 
 
 @export_range(1,10,1, "or_greater") var length:int = 10:
@@ -38,10 +39,6 @@ extends Node3D
 var tilelist = []
 
 func _init() -> void:
-	var number = 0
-	for i in 1:
-		number += 1
-	print(number)
 	buildTileList()
 	
 
@@ -49,39 +46,50 @@ func _ready() -> void:
 	textTileMap()
 
 
-#func baseVertexList():
+func createTileGeometry():
 	
+	for i in tilelist:
+		var size = i.size()
+		for s in size:
+			var tile = i[s]
+			add_child(tile)
 
-#completly resets the tile map with the base tile information
+#completlz resets the tile map with the base tile information
 func buildTileList():
-	for y in length:
+	for z in length:
 		var row = []
 		for x in width:
-			var tile = tile3D.new(x, y)
+			var tile = tile3D.new(Vector2(x,z))
 			row.append(tile)
 		tilelist.append(row)
+		
+	createTileGeometry()
 
 #adds or removes tiles based off of updated width or height
 func updateTileList(lengthChange:int, widthChange:int):
+	for i in get_children():
+		i.free()
 	if lengthChange > 0:
-		for y in lengthChange:
+		for z in lengthChange:
 			var row = []
 			for x in width:
-				var tile = tile3D.new(x, length + y)
+				var tile = tile3D.new()
 				row.append(tile)
 			tilelist.append(row)
 	elif lengthChange < 0:
 		tilelist.resize(length + lengthChange)
 	if widthChange > 0:
-		for y in length:
+		for z in length:
 			for x in widthChange:
-				var tile = tile3D.new(width + x, y)
-				tilelist[y].append(tile)
+				var tile = tile3D.new()
+				tilelist[z].append(tile)
 	elif widthChange < 0:
-		for y in length:
-			tilelist[y].resize(width + widthChange)
+		for z in length:
+			tilelist[z].resize(width + widthChange)
+			
+	createTileGeometry()
 	
 
 func textTileMap():
-	for y in length:
-		print(tilelist[y])
+	for z in length:
+		print(tilelist[z])
