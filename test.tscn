@@ -6,23 +6,21 @@
 
 [node name="Node" type="Node" unique_id=1439999564]
 
-[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=217516820]
-transform = Transform3D(0.20590119, 0, -0.9785728, 0, 1, 0, 0.9785728, 0, 0.20590119, 1.2556753, 1.018255, 1.164942)
-light_color = Color(0.14830637, 0.2267769, 0.121010534, 1)
-light_energy = 16.0
-light_indirect_energy = 0.0
-light_volumetric_fog_energy = 0.0
-light_size = 1.0
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=121453297]
-transform = Transform3D(1, 0, 0, 0, 0.8079258, 0.5892842, 0, -0.5892842, 0.8079258, -0.07671943, 0.75363445, 2.9733891)
+transform = Transform3D(1, 0, 0, 0, -0.035292804, 0.999377, 0, -0.999377, -0.035292804, 9.903727, 16.07585, 8.825678)
 
 [node name="tile3D" type="MeshInstance3D" parent="." unique_id=743061627]
 mesh = ExtResource("1_8uh7m")
 script = ExtResource("1_37kl0")
 metadata/_custom_type_script = "uid://chfoixi7j2tqs"
 
-[node name="TileMap3D" type="Node3D" parent="." unique_id=1666788897]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.7844253)
+[node name="TileMap3D" type="Node3D" parent="." unique_id=490408536]
 script = ExtResource("3_6uqi0")
+length = 17
+width = 23
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=476490047]
+transform = Transform3D(1, 0, 0, 0, -0.044065908, 0.9990286, 0, -0.9990286, -0.044065908, 12.199104, 30.39447, 8.12875)
+area_range = 50.397
+area_attenuation = -0.481

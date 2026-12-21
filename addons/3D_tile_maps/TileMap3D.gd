@@ -40,10 +40,10 @@ var tilelist = []
 
 func _init() -> void:
 	buildTileList()
-	
 
 func _ready() -> void:
 	textTileMap()
+	
 
 
 func createTileGeometry():
@@ -66,30 +66,53 @@ func buildTileList():
 	createTileGeometry()
 
 #adds or removes tiles based off of updated width or height
+#removes the child objects from memory first then it 
 func updateTileList(lengthChange:int, widthChange:int):
-	for i in get_children():
-		i.free()
-	if lengthChange > 0:
-		for z in lengthChange:
-			var row = []
-			for x in width:
-				var tile = tile3D.new()
-				row.append(tile)
-			tilelist.append(row)
-	elif lengthChange < 0:
-		tilelist.resize(length + lengthChange)
 	if widthChange > 0:
 		for z in length:
 			for x in widthChange:
-				var tile = tile3D.new()
+				var tile = tile3D.new(Vector2i(tilelist[z].size(),z))
 				tilelist[z].append(tile)
+				add_child(tile)
 	elif widthChange < 0:
 		for z in length:
+			freeTiles(widthChange,z)
 			tilelist[z].resize(width + widthChange)
-			
-	createTileGeometry()
 	
+	if lengthChange > 0:
+		for z in lengthChange:
+			print(z)
+			var row = []
+			for x in width:
+				var tile = tile3D.new(Vector2i(x,(tilelist.size())))
+				add_child(tile)
+				row.append(tile)
+			tilelist.append(row)
+	elif lengthChange < 0:
+		freeRow(lengthChange)
+		tilelist.resize(length + lengthChange)
+
+
+func freeTiles(numberRemoved:int, z:int):
+	numberRemoved = abs(numberRemoved)
+	for x in numberRemoved:
+		var endTile:int = tilelist[z].size() - (x + 1)
+		var child = tilelist[z][endTile]
+		
+		if child != null: child.free()
+		else: print("Error child at " + str(child) + " does not exist")
+
+func freeRow(numberRemoved:int):
+	numberRemoved = abs(numberRemoved)
+	for z in numberRemoved:
+		var rowNumber = tilelist.size() - (z + 1)
+		for x in width:
+			var child = tilelist[rowNumber][x]
+			
+			if child != null: child.free()
+			else: print("Error child at " + str(child) + " does not exist")
 
 func textTileMap():
-	for z in length:
-		print(tilelist[z])
+	#for z in length:
+		#print(tilelist[z])
+	pass
