@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Wizard Strategy"
-run/main_scene="uid://d05v6lhss5icd"
+run/main_scene="uid://csf47rgu8jj2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

@@ -4,6 +4,7 @@
 
 
 
+
 class_name TileMap3D
 extends Node3D
 ## WORDS
@@ -35,6 +36,15 @@ var vertexes = []
 	set(value): 
 		tileSize = value
 		#updateTileList()
+
+const BRAZIER_CUBE = preload("uid://3ecehtfgdb3i")
+const TUNGSTEN_TILE_CUBE = preload("uid://dcp6xcoftla1e")
+
+@export var changeTile:Vector2:
+	get: return Vector2.ZERO
+	set(value):
+		var tile:tile3D = getTile(value.x, value.y)
+		tile.setMesh(BRAZIER_CUBE)
 
 var tilelist = []
 
@@ -92,7 +102,6 @@ func updateTileList(lengthChange:int, widthChange:int):
 		freeRow(lengthChange)
 		tilelist.resize(length + lengthChange)
 
-
 func freeTiles(numberRemoved:int, z:int):
 	numberRemoved = abs(numberRemoved)
 	for x in numberRemoved:
@@ -116,3 +125,13 @@ func textTileMap():
 	#for z in length:
 		#print(tilelist[z])
 	pass
+
+func getTile(x:int, y:int):
+	var index := Vector2i(x,y)
+	if y > tilelist.size() - 1: 
+		print("Error tile length to large for array")
+		return tilelist[0][0]
+	elif  x > tilelist[y].size() - 1: 
+		print("Error tile width to large for array")
+		return tilelist[0][0]
+	return tilelist[y][x]

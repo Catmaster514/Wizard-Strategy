@@ -1,22 +1,18 @@
 @tool
 extends EditorPlugin
 
-
-func _enable_plugin() -> void:
-	# Add autoloads here.
-	pass
-
-
-func _disable_plugin() -> void:
-	# Remove autoloads here.
-	pass
-
+const TileMapInspector = preload("uid://c2y6hfw0glxtq")
+var tile_map_inspector : TileMapInspector
 
 func _enter_tree() -> void:
 	# Initialization of the plugin goes here.
-	pass
+	tile_map_inspector = TileMapInspector.new()
+	add_inspector_plugin(tile_map_inspector)
+	
 
 
 func _exit_tree() -> void:
 	# Clean-up of the plugin goes here.
-	pass
+	if tile_map_inspector:
+		remove_inspector_plugin(tile_map_inspector)
+	
