@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://d05v6lhss5icd"]
 
-[ext_resource type="ArrayMesh" uid="uid://dcp6xcoftla1e" path="res://Models/TungstenTile.tres" id="1_6uqi0"]
-[ext_resource type="Script" uid="uid://chfoixi7j2tqs" path="res://addons/3D_tile_maps/tile3D.gd" id="1_37kl0"]
+[ext_resource type="ArrayMesh" uid="uid://3ecehtfgdb3i" path="res://Models/Brazzier.tres" id="2_ppyta"]
 [ext_resource type="Script" uid="uid://dtxfj5qrwx7tq" path="res://addons/3D_tile_maps/TileMap3D.gd" id="3_6uqi0"]
+[ext_resource type="Script" uid="uid://chfoixi7j2tqs" path="res://addons/3D_tile_maps/tile3D.gd" id="3_ppyta"]
+[ext_resource type="Resource" uid="uid://bdthkod1v8l2r" path="res://Resource/brazzier.tres" id="4_ykrsh"]
 
 [node name="Node" type="Node" unique_id=1439999564]
 
@@ -14,13 +15,13 @@ transform = Transform3D(1, 0, 0, 0, -0.044065908, 0.9990286, 0, -0.9990286, -0.0
 area_range = 50.397
 area_attenuation = -0.481
 
-[node name="tile3D" type="MeshInstance3D" parent="." unique_id=1974661907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.649197, 4.880323, 0)
-mesh = ExtResource("1_6uqi0")
-script = ExtResource("1_37kl0")
-metadata/_custom_type_script = "uid://chfoixi7j2tqs"
-
-[node name="TileMap3D" type="Node3D" parent="." unique_id=461349448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -2.61, 0.5)
+[node name="TileMap3D" type="Node3D" parent="." unique_id=1460743614]
 script = ExtResource("3_6uqi0")
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"
+
+[node name="tile3D" type="MeshInstance3D" parent="." unique_id=1901725937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0625992, 0)
+mesh = ExtResource("2_ppyta")
+script = ExtResource("3_ppyta")
+tileData = ExtResource("4_ykrsh")
+metadata/_custom_type_script = "uid://chfoixi7j2tqs"

@@ -3,10 +3,19 @@
 [ext_resource type="Script" uid="uid://banh7j3pu3g6s" path="res://addons/3D_tile_maps/tileMapButtons.gd" id="1_6vlvv"]
 
 [node name="tileMapButtons" type="GridContainer" unique_id=1354261427]
-offset_right = 160.0
-offset_bottom = 160.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -719.0
+offset_top = -628.0
+offset_bottom = 18.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 20
 script = ExtResource("1_6vlvv")
+rebuildTiles = null
 metadata/_custom_type_script = "uid://banh7j3pu3g6s"

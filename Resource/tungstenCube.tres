@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Tile3DInfo" format=3 uid="uid://ehlf876200je"]
+
+[ext_resource type="ArrayMesh" uid="uid://dcp6xcoftla1e" path="res://Models/TungstenTile.tres" id="1_8ynti"]
+[ext_resource type="Script" uid="uid://ymai6sshgu0o" path="res://addons/3D_tile_maps/tileData.gd" id="2_tagn6"]
+
+[resource]
+script = ExtResource("2_tagn6")
+mesh = ExtResource("1_8ynti")
+color = Color(0.43134022, 0.43134025, 0.43134025, 1)
+metadata/_custom_type_script = "uid://ymai6sshgu0o"

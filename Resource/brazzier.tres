@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Tile3DInfo" format=3 uid="uid://bdthkod1v8l2r"]
+
+[ext_resource type="ArrayMesh" uid="uid://3ecehtfgdb3i" path="res://Models/Brazzier.tres" id="1_yoret"]
+[ext_resource type="Script" uid="uid://ymai6sshgu0o" path="res://addons/3D_tile_maps/tileData.gd" id="2_m0p0v"]
+
+[resource]
+script = ExtResource("2_m0p0v")
+mesh = ExtResource("1_yoret")
+color = Color(0.70656115, 0.37528315, 0.20374423, 1)
+metadata/_custom_type_script = "uid://ymai6sshgu0o"
