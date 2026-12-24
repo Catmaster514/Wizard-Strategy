@@ -1,6 +1,6 @@
 @tool
 
-class_name tileMapButtons
+class_name TileMapButtons
 extends GridContainer
 
 signal change_tile(tileIndex:Vector2i)

@@ -1,7 +1,6 @@
 extends EditorInspectorPlugin
 
-const TILE_MAP_BUTTONS = preload("uid://csf47rgu8jj2")
-
+const TileChangeTileEditor = preload("uid://cb6uslthjlgmn")
 var length : int
 var width : int
 
@@ -19,6 +18,6 @@ func _parse_begin(object: Object) -> void:
 func _parse_property(object: Object, type: Variant.Type, name: String,
 	hint_type: PropertyHint, hint_string: String, usage_flags: int, wide: bool) -> bool:
 		if name == "changeTile":
-			add_property_editor(name, tileMapButtons.new(length,width), true, "")
+			add_property_editor(name, TileChangeTileEditor.new(length,width), true)
 		
 		return false
