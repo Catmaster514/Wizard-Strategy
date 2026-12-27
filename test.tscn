@@ -16,7 +16,7 @@ transform = Transform3D(1, 0, 0, 0, -0.044065908, 0.9990286, 0, -0.9990286, -0.0
 area_range = 50.397
 area_attenuation = -0.481
 
-[node name="TileMap3D" type="Node3D" parent="." unique_id=77510207]
+[node name="TileMap3D" type="Node3D" parent="." unique_id=2063885040]
 script = ExtResource("3_6uqi0")
 tileAtlus = SubResource("Resource_8uh7m")
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"

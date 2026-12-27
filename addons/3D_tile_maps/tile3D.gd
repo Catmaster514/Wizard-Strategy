@@ -2,7 +2,6 @@
 
 class_name tile3D
 extends MeshInstance3D
-const TUNGSTEN_CUBE = preload("uid://ehlf876200je")
 
 
 
@@ -24,7 +23,7 @@ var width = 1.0
 #when initilizing a tile it will get placed at a relative position based off of its index(position in the map) 
 #then it will multipy by the size so if using models larger than 1 meter it will not clip them
 #(size needs to be manually set in the map)
-func _init(Index := Vector2i(0,0),TileInfo := TUNGSTEN_CUBE ,Length:float = 1.0, Width:float = 1.0) -> void:
+func _init(TileInfo : Tile3DInfo, Index := Vector2i(0,0),Length:float = 1.0, Width:float = 1.0) -> void:
 	length = Length
 	width = Width
 	index = Index

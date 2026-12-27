@@ -48,6 +48,7 @@ const TUNGSTEN_TILE_CUBE = preload("uid://dcp6xcoftla1e")
 	set(value):
 		var tile:tile3D = getTile(value.x, value.y)
 		tile.setResource(tileAtlus.tileDataList[currentTile])
+		updateAtlus()
 
 
 var tilelist = []
@@ -61,23 +62,21 @@ func _ready() -> void:
 
 
 func createTileGeometry():
-	
 	for i in tilelist:
 		var size = i.size()
 		for s in size:
-			var tile = i[s]
-			add_child(tile)
+			add_child(i[s])
 
-#completlz resets the tile map with the base tile information
+#completes resets the tile map with the base tile information
 func buildTileList():
 	for z in length:
 		var row = []
 		for x in width:
-			var tile = tile3D.new(Vector2(x,z))
-			tileAtlus.tileList.append(0)
+			var tile = tile3D.new(tileAtlus.tileDataList[0],Vector2(x,z))
 			row.append(tile)
 		tilelist.append(row)
 		
+	updateAtlus()
 	createTileGeometry()
 
 #adds or removes tiles based off of updated width or height
@@ -86,7 +85,7 @@ func updateTileList(lengthChange:int, widthChange:int):
 	if widthChange > 0:
 		for z in length:
 			for x in widthChange:
-				var tile = tile3D.new(Vector2i(tilelist[z].size(),z))
+				var tile = tile3D.new(tileAtlus.tileDataList[0],Vector2i(tilelist[z].size(),z))
 				tilelist[z].append(tile)
 				add_child(tile)
 	elif widthChange < 0:
@@ -99,13 +98,25 @@ func updateTileList(lengthChange:int, widthChange:int):
 			print(z)
 			var row = []
 			for x in width:
-				var tile = tile3D.new(Vector2i(x,(tilelist.size())))
+				var tile = tile3D.new(tileAtlus.tileDataList[0],Vector2i(x,(tilelist.size())))
 				add_child(tile)
 				row.append(tile)
 			tilelist.append(row)
 	elif lengthChange < 0:
 		freeRow(lengthChange)
 		tilelist.resize(length + lengthChange)
+	
+	updateAtlus()
+
+#it is very important to run this method after anything changes the tile list so that the changes will be saved to the resource
+func updateAtlus():
+	tileAtlus.tileList = []
+	for z in length:
+		for x in width:
+			#creates a list of each tiles index in the data list (each tiles resource) so it can be searched through at later times
+			#This list on the resource serves as a way to save the pattern to the resource on a file
+			var tileIndex = tileAtlus.tileDataList.find(tilelist[z][x].tileData)
+			tileAtlus.tileList.append(tileIndex)
 
 func freeTiles(numberRemoved:int, z:int):
 	numberRemoved = abs(numberRemoved)
