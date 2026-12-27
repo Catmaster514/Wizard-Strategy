@@ -9,6 +9,10 @@ var length : int
 var width : int
 var tileSize : int
 
+var currentColor := Color.WHITE
+#the button which the mouse is currently hovering, if it is null than the mouse is not hovering the grid currently
+var mouseLocation : Vector2i
+
 @export var rebuildTiles = false:
 	set(value):
 		generateButtonGrid()
@@ -44,16 +48,21 @@ func generateButtonGrid():
 		button.size = Vector2(tileSize,tileSize)
 		button.clip_contents = true
 		#button.text = str(1)
-		button.pressed.connect(_button_pressed.bind(Vector2i(x,y)))
-		var styleBox = StyleBoxFlat.new()
-		styleBox.border_color = Color.GREEN
-		styleBox.bg_color = Color.GREEN
-		styleBox.border_width_top = 16
-		styleBox.border_width_left = 16
-		button.add_theme_stylebox_override("normal", styleBox)
+		button.mouse_entered.connect(_button_pressed.bind(Vector2i(x,y), button))
+		
+		button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
 		#button.add_child(insideColor)
 		add_child(button)
 
-func _button_pressed(index : Vector2i) -> void:
+func _button_pressed(index : Vector2i, button:Button) -> void:
 	print(index)
+	button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
 	change_tile.emit(index)
+
+func tileButtonStyleBox(color:Color):
+	var styleBox = StyleBoxFlat.new()
+	styleBox.border_color = currentColor
+	styleBox.bg_color = currentColor
+	styleBox.border_width_top = 16
+	styleBox.border_width_left = 16
+	return styleBox
