@@ -3,5 +3,9 @@
 class_name tileAtlus3D
 extends Resource
 
-var tileDataList: Array
+var tileDataList : Array
 var tileList : Array
+
+@export var addTile : Tile3DInfo :
+	set(value):
+		tileDataList.append(value) 

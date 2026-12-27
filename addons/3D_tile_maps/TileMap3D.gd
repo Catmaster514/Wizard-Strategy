@@ -13,7 +13,7 @@ extends Node3D
 
 var vertexes = []
 
-
+#these export vars will run methods to change the tileMap live in the editor by adding new objects
 @export_range(1,10,1, "or_greater") var length:int = 10:
 	get:
 		return length
@@ -37,14 +37,18 @@ var vertexes = []
 		tileSize = value
 		#updateTileList()
 
+@export var tileAtlus : tileAtlus3D = tileAtlus3D.new()
+
 const BRAZIER_CUBE = preload("uid://3ecehtfgdb3i")
 const TUNGSTEN_TILE_CUBE = preload("uid://dcp6xcoftla1e")
 
+@export var currentTile : int = 0
 @export var changeTile:Vector2:
 	get: return Vector2.ZERO
 	set(value):
 		var tile:tile3D = getTile(value.x, value.y)
-		tile.setMesh(BRAZIER_CUBE)
+		tile.setResource(tileAtlus.tileDataList[currentTile])
+
 
 var tilelist = []
 
@@ -53,7 +57,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	textTileMap()
-	
+
 
 
 func createTileGeometry():
@@ -70,6 +74,7 @@ func buildTileList():
 		var row = []
 		for x in width:
 			var tile = tile3D.new(Vector2(x,z))
+			tileAtlus.tileList.append(0)
 			row.append(tile)
 		tilelist.append(row)
 		

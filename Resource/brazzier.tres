@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("2_m0p0v")
 mesh = ExtResource("1_yoret")
-color = Color(0.70656115, 0.37528315, 0.20374423, 1)
+color = Color(0.34787342, 0.40736482, 0.9295866, 1)
 metadata/_custom_type_script = "uid://ymai6sshgu0o"

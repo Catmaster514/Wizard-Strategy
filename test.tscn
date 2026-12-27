@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://d05v6lhss5icd"]
 
+[ext_resource type="Script" uid="uid://byca50a0qhm3c" path="res://addons/3D_tile_maps/tileAtlus3D.gd" id="2_ykrsh"]
 [ext_resource type="Script" uid="uid://dtxfj5qrwx7tq" path="res://addons/3D_tile_maps/TileMap3D.gd" id="3_6uqi0"]
+
+[sub_resource type="Resource" id="Resource_8uh7m"]
+script = ExtResource("2_ykrsh")
 
 [node name="Node" type="Node" unique_id=1439999564]
 
@@ -12,6 +16,7 @@ transform = Transform3D(1, 0, 0, 0, -0.044065908, 0.9990286, 0, -0.9990286, -0.0
 area_range = 50.397
 area_attenuation = -0.481
 
-[node name="TileMap3D" type="Node3D" parent="." unique_id=2100176809]
+[node name="TileMap3D" type="Node3D" parent="." unique_id=77510207]
 script = ExtResource("3_6uqi0")
+tileAtlus = SubResource("Resource_8uh7m")
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"
