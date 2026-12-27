@@ -6,7 +6,7 @@ extends Node3D
 #front is positive side along the x-axis
 enum side {Front, Back, Left, Right, Bottom, Top}
 
-@export var testTileSet:tileAtlus3D = tileAtlus3D.new()
+@export var testTileSet:tileAtlas3D = tileAtlas3D.new()
 
 @export var rebuildGeometry = false:
 	set(value): createMesh()
