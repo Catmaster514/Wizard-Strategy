@@ -40,7 +40,9 @@ var vertexes = []
 @export var tileAtlas : tileAtlas3D = tileAtlas3D.new() :
 	set(value):
 		tileAtlas = value
-		setTilesToAtlas()
+		if tileAtlas != null:
+			if tileAtlas.tileList.size() == 0: updateAtlas()
+			setTilesToAtlas()
 
 const BRAZIER_CUBE = preload("uid://3ecehtfgdb3i")
 const TUNGSTEN_TILE_CUBE = preload("uid://dcp6xcoftla1e")
