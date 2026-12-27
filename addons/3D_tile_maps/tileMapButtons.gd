@@ -10,18 +10,18 @@ var width : int
 var tileSize : int
 
 var currentColor := Color.WHITE
-#the button which the mouse is currently hovering, if it is null than the mouse is not hovering the grid currently
-var mouseLocation : Vector2i
+var parentAtlas : TileAtlas3D
 
 @export var rebuildTiles = false:
 	set(value):
 		generateButtonGrid()
 
 
-func _init(Length:int = 10, Width:int = 10, TileSize:int = 20) -> void:
+func _init(Length : int, Width : int, tileAtlus : TileAtlas3D,TileSize:int = 20) -> void:
 	length = Length
 	width = Width
 	tileSize = TileSize
+	parentAtlas = tileAtlus
 
 	add_theme_constant_override("h_separation", 0)
 	add_theme_constant_override("v_separation", 0)

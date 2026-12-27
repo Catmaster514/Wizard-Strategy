@@ -1,6 +1,6 @@
 @tool
 #this resource is designed to store all individual tile resources so that they can be used as a palate.
-class_name tileAtlas3D
+class_name TileAtlas3D
 extends Resource
 
 @export var tileDataList : Array

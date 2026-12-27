@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Resource_ykrsh"]
 script = ExtResource("2_6uqi0")
 tileDataList = [ExtResource("3_ppyta"), ExtResource("4_ppyta")]
-tileList = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+tileList = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]
 metadata/_custom_type_script = "uid://byca50a0qhm3c"
 
 [node name="Node" type="Node" unique_id=1439999564]
@@ -24,5 +24,4 @@ area_attenuation = -0.481
 [node name="TileMap3D" type="Node3D" parent="." unique_id=1995268122]
 script = ExtResource("3_6uqi0")
 tileAtlas = SubResource("Resource_ykrsh")
-currentTile = 1
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"

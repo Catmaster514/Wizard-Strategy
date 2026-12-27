@@ -37,7 +37,7 @@ var vertexes = []
 		tileSize = value
 		#updateTileList()
 
-@export var tileAtlas : tileAtlas3D = tileAtlas3D.new() :
+@export var tileAtlas : TileAtlas3D = TileAtlas3D.new() :
 	set(value):
 		tileAtlas = value
 		if tileAtlas != null:
