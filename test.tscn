@@ -1,27 +1,15 @@
 [gd_scene format=3 uid="uid://d05v6lhss5icd"]
 
-[ext_resource type="Script" uid="uid://byca50a0qhm3c" path="res://addons/3D_tile_maps/tileAtlas3D.gd" id="2_6uqi0"]
+[ext_resource type="Resource" uid="uid://e52j443n8qyb" path="res://Resource/tileAtlus/testAtlas.tres" id="2_8uh7m"]
 [ext_resource type="Script" uid="uid://dtxfj5qrwx7tq" path="res://addons/3D_tile_maps/TileMap3D.gd" id="3_6uqi0"]
-[ext_resource type="Resource" uid="uid://ehlf876200je" path="res://Resource/Tiles/tungstenCube.tres" id="3_ppyta"]
-[ext_resource type="Resource" uid="uid://bdthkod1v8l2r" path="res://Resource/Tiles/brazzier.tres" id="4_ppyta"]
-
-[sub_resource type="Resource" id="Resource_ykrsh"]
-script = ExtResource("2_6uqi0")
-tileDataList = [ExtResource("3_ppyta"), ExtResource("4_ppyta")]
-tileList = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]
-metadata/_custom_type_script = "uid://byca50a0qhm3c"
 
 [node name="Node" type="Node" unique_id=1439999564]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=121453297]
 transform = Transform3D(1, 0, 0, 0, -0.035292804, 0.999377, 0, -0.999377, -0.035292804, 9.903727, 16.07585, 8.825678)
 
-[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=476490047]
-transform = Transform3D(1, 0, 0, 0, -0.044065908, 0.9990286, 0, -0.9990286, -0.044065908, 12.199104, 30.39447, 8.12875)
-area_range = 50.397
-area_attenuation = -0.481
-
 [node name="TileMap3D" type="Node3D" parent="." unique_id=1995268122]
 script = ExtResource("3_6uqi0")
-tileAtlas = SubResource("Resource_ykrsh")
+tileAtlas = ExtResource("2_8uh7m")
+currentTile = 1
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"

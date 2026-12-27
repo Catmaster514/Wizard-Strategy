@@ -37,26 +37,23 @@ func generateButtonGrid():
 	var numButtons = length * width
 	for i in numButtons:
 		var button = Button.new()
-		var insideColor = ColorRect.new()
 		
 		var y:int = i / columns
 		var x:int = i - y * columns
-		insideColor.color = Color.ANTIQUE_WHITE
 		
-		insideColor.size = Vector2(tileSize,tileSize)
-		
-		button.size = Vector2(tileSize,tileSize)
-		button.clip_contents = true
-		#button.text = str(1)
-		
+		#color found in the resource of the particular tile in the atlas at the point in the array
+		currentColor = parentAtlas.tileDataList[parentAtlas.tileList[i]].color
+
 		#These signals are sent so that all forms of interacting with the ui buttons will be painted if your mouse is pressed
 		#catches all times when your mouse would interact with a button
 		button.mouse_entered.connect(_button_hovered.bind(Vector2i(x,y), button))
 		button.mouse_exited.connect(_button_hovered.bind(Vector2i(x,y), button))
 		button.pressed.connect(_button_pressed.bind(Vector2i(x,y), button))
 		
+		#Visuals for button
+		button.size = Vector2(tileSize,tileSize)
 		button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
-		#button.add_child(insideColor)
+		
 		add_child(button)
 
 func _button_pressed(index : Vector2i, button:Button) -> void:

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="tileAtlas3D" format=3 uid="uid://e52j443n8qyb"]
+[gd_resource type="Resource" script_class="TileAtlas3D" format=3 uid="uid://e52j443n8qyb"]
 
 [ext_resource type="Script" uid="uid://byca50a0qhm3c" path="res://addons/3D_tile_maps/tileAtlas3D.gd" id="1_led4k"]
 [ext_resource type="Resource" uid="uid://ehlf876200je" path="res://Resource/Tiles/tungstenCube.tres" id="2_g8ki6"]
@@ -7,5 +7,5 @@
 [resource]
 script = ExtResource("1_led4k")
 tileDataList = [ExtResource("2_g8ki6"), ExtResource("3_g8ki6")]
-tileList = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+tileList = [1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0]
 metadata/_custom_type_script = "uid://byca50a0qhm3c"
