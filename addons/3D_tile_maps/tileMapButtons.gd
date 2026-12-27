@@ -48,16 +48,25 @@ func generateButtonGrid():
 		button.size = Vector2(tileSize,tileSize)
 		button.clip_contents = true
 		#button.text = str(1)
-		button.mouse_entered.connect(_button_pressed.bind(Vector2i(x,y), button))
+		
+		#These signals are sent so that all forms of interacting with the ui buttons will be painted if your mouse is pressed
+		#catches all times when your mouse would interact with a button
+		button.mouse_entered.connect(_button_hovered.bind(Vector2i(x,y), button))
+		button.mouse_exited.connect(_button_hovered.bind(Vector2i(x,y), button))
+		button.pressed.connect(_button_pressed.bind(Vector2i(x,y), button))
 		
 		button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
 		#button.add_child(insideColor)
 		add_child(button)
 
 func _button_pressed(index : Vector2i, button:Button) -> void:
-	print(index)
 	button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
 	change_tile.emit(index)
+
+func _button_hovered(index : Vector2i, button:Button) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
+		change_tile.emit(index)
 
 func tileButtonStyleBox(color:Color):
 	var styleBox = StyleBoxFlat.new()
