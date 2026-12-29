@@ -1,3 +1,4 @@
+@tool
 extends EditorProperty
 
 const TileMapButtons = preload("uid://banh7j3pu3g6s")

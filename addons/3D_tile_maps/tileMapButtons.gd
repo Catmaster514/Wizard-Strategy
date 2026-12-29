@@ -51,7 +51,6 @@ func generateButtonGrid():
 		button.pressed.connect(_button_pressed.bind(Vector2i(x,y), button))
 		
 		#Visuals for button
-		button.size = Vector2(tileSize,tileSize)
 		button.add_theme_stylebox_override("normal", tileButtonStyleBox(currentColor))
 		
 		add_child(button)

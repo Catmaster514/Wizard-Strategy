@@ -21,6 +21,7 @@ var vertexes = []
 		var change = value - length
 		updateTileList(change, 0)
 		length = value
+		updateAtlas()
 		textTileMap()
 @export_range(1,10,1, "or_greater") var width:int = 10:
 	get:
@@ -29,6 +30,7 @@ var vertexes = []
 		var change = value - width
 		updateTileList(0, change)
 		width = value
+		updateAtlas()
 		textTileMap()
 @export_range(1,10,1.0, "or_greater") var tileSize :float = 1.0:
 	get:
@@ -41,8 +43,17 @@ var vertexes = []
 	set(value):
 		tileAtlas = value
 		if tileAtlas != null:
-			if tileAtlas.tileList.size() == 0: updateAtlas()
-			setTilesToAtlas()
+			if tileAtlas.tileList.size() == 0: 
+				print("update")
+				updateAtlas()
+			else:
+				lockAtlas = true
+				if tileAtlas.length != length : length = tileAtlas.length
+				if tileAtlas.width != width : width = tileAtlas.width
+				setTilesToAtlas()
+				lockAtlas = false
+#when setting the atlas this is set to true so nothing can change it while it is setting the tilelist to match the atlas
+var lockAtlas := false
 
 const BRAZIER_CUBE = preload("uid://3ecehtfgdb3i")
 const TUNGSTEN_TILE_CUBE = preload("uid://dcp6xcoftla1e")
@@ -79,6 +90,7 @@ func createTileGeometry():
 
 #completes resets the tile map with the base tile information
 func buildTileList():
+	tilelist = []
 	for z in length:
 		var row = []
 		for x in width:
@@ -105,7 +117,6 @@ func updateTileList(lengthChange:int, widthChange:int):
 	
 	if lengthChange > 0:
 		for z in lengthChange:
-			print(z)
 			var row = []
 			for x in width:
 				var tile = tile3D.new(tileAtlas.tileDataList[0],Vector2i(x,(tilelist.size())))
@@ -115,12 +126,17 @@ func updateTileList(lengthChange:int, widthChange:int):
 	elif lengthChange < 0:
 		freeRow(lengthChange)
 		tilelist.resize(length + lengthChange)
-	
-	updateAtlas()
 
 #it is very important to run this method after anything changes the tile list so that the changes will be saved to the resource
 func updateAtlas():
+	#skips the code if lockAtlas is true to prevent the atlas being changed while it is setting the tileList
+	if lockAtlas : 
+		print("update skipped")
+		return
 	tileAtlas.tileList = []
+	
+	tileAtlas.length = length
+	tileAtlas.width = width
 	for z in length:
 		for x in width:
 			#creates a list of each tiles index in the data list (each tiles resource) so it can be searched through at later times
@@ -130,6 +146,7 @@ func updateAtlas():
 
 func setTilesToAtlas():
 	#i is position in tileAtlas 
+	buildTileList()
 	var i = 0
 	for z in length:
 		for x in width:
@@ -142,7 +159,9 @@ func freeTiles(numberRemoved:int, z:int):
 		var endTile:int = tilelist[z].size() - (x + 1)
 		var child = tilelist[z][endTile]
 		
-		if child != null: child.free()
+		if child != null: 
+			print("child free")
+			child.free()
 		else: print("Error child at " + str(child) + " does not exist")
 
 func freeRow(numberRemoved:int):

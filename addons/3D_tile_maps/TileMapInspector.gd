@@ -1,4 +1,6 @@
+@tool
 extends EditorInspectorPlugin
+
 
 const TileChangeTileEditor = preload("uid://cb6uslthjlgmn")
 const CurrentTileEditor = preload("uid://bn12te2f86qpc")

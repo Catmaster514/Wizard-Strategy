@@ -6,10 +6,12 @@
 [node name="Node" type="Node" unique_id=1439999564]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=121453297]
-transform = Transform3D(1, 0, 0, 0, -0.035292804, 0.999377, 0, -0.999377, -0.035292804, 9.903727, 16.07585, 8.825678)
+transform = Transform3D(1, 0, 0, 0, -0.03529285, 0.999377, 0, -0.999377, -0.03529285, 9.903727, 16.07585, 8.825677)
 
-[node name="TileMap3D" type="Node3D" parent="." unique_id=1995268122]
+[node name="TileMap3D" type="Node3D" parent="." unique_id=905537053]
 script = ExtResource("3_6uqi0")
+length = 9
+width = 15
 tileAtlas = ExtResource("2_8uh7m")
 currentTile = 1
 metadata/_custom_type_script = "uid://dtxfj5qrwx7tq"

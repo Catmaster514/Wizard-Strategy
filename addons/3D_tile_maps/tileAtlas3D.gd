@@ -3,8 +3,12 @@
 class_name TileAtlas3D
 extends Resource
 
-@export var tileDataList : Array
-@export var tileList : Array
+var tileDataList : Array
+var tileList : Array
+
+@export var length:int = 10
+@export var width:int = 10
+
 
 const TUNGSTEN_CUBE = preload("uid://ehlf876200je")
 
