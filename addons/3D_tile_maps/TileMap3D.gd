@@ -12,7 +12,8 @@ extends Node3D
 ## smaller words
 
 var vertexes = []
-
+@export var rebuildOffAtlas = false :
+	set(value): setTilesToAtlas()
 #these export vars will run methods to change the tileMap live in the editor by adding new objects
 @export_range(1,10,1, "or_greater") var length:int = 10:
 	get:
@@ -22,7 +23,6 @@ var vertexes = []
 		updateTileList(change, 0)
 		length = value
 		updateAtlas()
-		textTileMap()
 @export_range(1,10,1, "or_greater") var width:int = 10:
 	get:
 		return width
@@ -31,7 +31,6 @@ var vertexes = []
 		updateTileList(0, change)
 		width = value
 		updateAtlas()
-		textTileMap()
 @export_range(1,10,1.0, "or_greater") var tileSize :float = 1.0:
 	get:
 		return tileSize
@@ -44,7 +43,6 @@ var vertexes = []
 		tileAtlas = value
 		if tileAtlas != null:
 			if tileAtlas.tileList.size() == 0: 
-				print("update")
 				updateAtlas()
 			else:
 				lockAtlas = true
@@ -76,9 +74,7 @@ func _init() -> void:
 	else: buildTileList()
 
 func _ready() -> void:
-	if tileAtlas.tileList.size() == length * width:
-		setTilesToAtlas()
-	textTileMap()
+	setTilesToAtlas()
 
 
 
@@ -89,16 +85,20 @@ func createTileGeometry():
 			add_child(i[s])
 
 #completes resets the tile map with the base tile information
-func buildTileList():
+#This will free any tile3D which are children of this, so dont add extra tiles as children unless you want them deleted
+#When ran with true it will not set the atlas to the fresh tiles, usefull if you want to rebuild before setting to the current atlas
+func buildTileList(overideUpdateAtlas := false):
 	tilelist = []
+	for i in get_children():
+		if i is tile3D : i.free()
 	for z in length:
 		var row = []
 		for x in width:
 			var tile = tile3D.new(tileAtlas.tileDataList[0],Vector2(x,z))
 			row.append(tile)
 		tilelist.append(row)
-		
-	updateAtlas()
+	
+	if !overideUpdateAtlas : updateAtlas()
 	createTileGeometry()
 
 #adds or removes tiles based off of updated width or height
@@ -131,7 +131,6 @@ func updateTileList(lengthChange:int, widthChange:int):
 func updateAtlas():
 	#skips the code if lockAtlas is true to prevent the atlas being changed while it is setting the tileList
 	if lockAtlas : 
-		print("update skipped")
 		return
 	tileAtlas.tileList = []
 	
@@ -146,13 +145,13 @@ func updateAtlas():
 
 func setTilesToAtlas():
 	#i is position in tileAtlas 
-	buildTileList()
+	buildTileList(true)
 	var i = 0
 	for z in length:
 		for x in width:
 			tilelist[z][x].setResource(tileAtlas.tileDataList[tileAtlas.tileList[i]])
 			i += 1
-
+#two functions to more easily free children inside the bounds of the tileset
 func freeTiles(numberRemoved:int, z:int):
 	numberRemoved = abs(numberRemoved)
 	for x in numberRemoved:
@@ -160,10 +159,8 @@ func freeTiles(numberRemoved:int, z:int):
 		var child = tilelist[z][endTile]
 		
 		if child != null: 
-			print("child free")
 			child.free()
 		else: print("Error child at " + str(child) + " does not exist")
-
 func freeRow(numberRemoved:int):
 	numberRemoved = abs(numberRemoved)
 	for z in numberRemoved:
@@ -174,13 +171,9 @@ func freeRow(numberRemoved:int):
 			if child != null: child.free()
 			else: print("Error child at " + str(child) + " does not exist")
 
-func textTileMap():
-	#for z in length:
-		#print(tilelist[z])
-	pass
-
+#returns a tile object at that index in the tile set
+#cleaner than .tileList[y][x] and safe if it exceeds the bounds
 func getTile(x:int, y:int):
-	var index := Vector2i(x,y)
 	if y > tilelist.size() - 1: 
 		print("Error tile length to large for array")
 		return tilelist[0][0]

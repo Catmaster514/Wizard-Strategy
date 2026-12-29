@@ -3,8 +3,8 @@
 class_name TileAtlas3D
 extends Resource
 
-var tileDataList : Array
-var tileList : Array
+@export var tileDataList : Array
+@export var tileList : Array
 
 @export var length:int = 10
 @export var width:int = 10
